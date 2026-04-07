@@ -1,0 +1,879 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Wishlist – Hexamart</title>
+  <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <style>
+    :root {
+      --bg:        #080d14;
+      --bg2:       #0d1520;
+      --bg3:       #111c2e;
+      --panel:     #0e1824;
+      --card:      #111f30;
+      --border:    rgba(0,180,255,0.12);
+      --blue:      #00b4ff;
+      --cyan:      #00e5ff;
+      --orange:    #ff6b2b;
+      --green:     #00e676;
+      --red:       #ff4d6a;
+      --text:      #e8f4ff;
+      --muted:     #7a96b2;
+      --font-head: "Rajdhani", sans-serif;
+      --font-body: "Outfit", sans-serif;
+      --glow:      0 0 24px rgba(0,180,255,0.25);
+      --glow-sm:   0 0 12px rgba(0,180,255,0.2);
+    }
+
+    *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body { background:var(--bg); color:var(--text); font-family:var(--font-body); overflow-x:hidden; }
+
+    ::-webkit-scrollbar { width:6px; }
+    ::-webkit-scrollbar-track { background:var(--bg2); }
+    ::-webkit-scrollbar-thumb { background:var(--blue); border-radius:3px; }
+
+    /* ── HEADER ── */
+    header {
+      position:sticky; top:0; z-index:1000;
+      background:rgba(8,13,20,0.93);
+      backdrop-filter:blur(18px);
+      border-bottom:1px solid var(--border);
+    }
+    .header-top {
+      display:flex; align-items:center; gap:20px;
+      max-width:1400px; margin:0 auto; padding:14px 24px;
+    }
+    .logo { display:flex; align-items:center; gap:10px; text-decoration:none; flex-shrink:0; }
+    .logo-hex {
+      width:42px; height:42px;
+      background:linear-gradient(135deg,var(--blue),var(--cyan));
+      clip-path:polygon(50% 0%,100% 25%,100% 75%,50% 100%,0% 75%,0% 25%);
+      display:flex; align-items:center; justify-content:center;
+      font-family:var(--font-head); font-weight:700; font-size:14px; color:#000;
+      box-shadow:var(--glow);
+    }
+    .logo-text {
+      font-family:var(--font-head); font-size:26px; font-weight:700;
+      background:linear-gradient(135deg,var(--blue),var(--cyan));
+      -webkit-background-clip:text; -webkit-text-fill-color:transparent;
+      letter-spacing:2px;
+    }
+    .searchbar {
+      flex:1; max-width:560px; display:flex; align-items:center;
+      background:var(--bg3); border:1px solid var(--border);
+      border-radius:8px; overflow:hidden;
+      transition:border-color .25s,box-shadow .25s;
+    }
+    .searchbar:focus-within { border-color:var(--blue); box-shadow:var(--glow-sm); }
+    .searchbar input {
+      flex:1; padding:11px 16px; background:none; border:none; outline:none;
+      color:var(--text); font-family:var(--font-body); font-size:14px;
+    }
+    .searchbar input::placeholder { color:var(--muted); }
+    .searchbar button {
+      padding:11px 18px; background:var(--blue); border:none;
+      cursor:pointer; color:#000; font-size:15px; transition:background .2s;
+    }
+    .searchbar button:hover { background:var(--cyan); }
+    .header-actions { display:flex; align-items:center; gap:8px; margin-left:auto; }
+    .h-btn {
+      display:flex; align-items:center; gap:7px; padding:9px 16px;
+      border-radius:7px; font-family:var(--font-body); font-size:13px;
+      font-weight:500; cursor:pointer; border:none; transition:all .2s; text-decoration:none;
+    }
+    .h-ghost { background:transparent; color:var(--text); border:1px solid var(--border); }
+    .h-ghost:hover { border-color:var(--blue); color:var(--blue); }
+    .h-primary { background:linear-gradient(135deg,var(--blue),var(--cyan)); color:#000; font-weight:600; }
+    .h-primary:hover { opacity:.88; }
+    .h-icon { position:relative; background:var(--panel); border:1px solid var(--border); color:var(--text); padding:9px 13px; border-radius:7px; }
+    .h-icon:hover { border-color:var(--blue); color:var(--blue); }
+    .badge {
+      position:absolute; top:-6px; right:-6px;
+      background:var(--orange); color:#fff; border-radius:50%;
+      width:18px; height:18px; font-size:10px;
+      display:flex; align-items:center; justify-content:center; font-weight:700;
+    }
+
+    /* ── NAVBAR ── */
+    nav { background:var(--bg2); border-bottom:1px solid var(--border); }
+    .nav-inner {
+      max-width:1400px; margin:0 auto;
+      display:flex; align-items:center; gap:2px; padding:0 24px; overflow-x:auto;
+    }
+    .nav-inner::-webkit-scrollbar { height:0; }
+    .nav-item {
+      display:flex; align-items:center; gap:7px; padding:13px 18px;
+      color:var(--muted); text-decoration:none;
+      font-family:var(--font-head); font-size:14px; font-weight:600;
+      letter-spacing:.8px; white-space:nowrap;
+      border-bottom:2px solid transparent; transition:all .2s;
+    }
+    .nav-item:hover,
+    .nav-item.active { color:var(--blue); border-bottom-color:var(--blue); }
+
+    /* ── PAGE HERO ── */
+    .page-hero {
+      background:linear-gradient(135deg,#030a1a 0%,#071528 50%,#0a1e3c 100%);
+      border-bottom:1px solid var(--border);
+      padding:36px 0 28px; position:relative; overflow:hidden;
+    }
+    .page-hero::before {
+      content:''; position:absolute; inset:0; pointer-events:none;
+      background:radial-gradient(ellipse at 15% 60%,rgba(0,180,255,0.08) 0%,transparent 60%);
+    }
+    .hero-inner {
+      max-width:1400px; margin:0 auto; padding:0 24px;
+      display:flex; align-items:center; justify-content:space-between; gap:20px;
+      position:relative; z-index:1;
+    }
+    .hero-left { display:flex; align-items:center; gap:18px; }
+    .hero-icon {
+      width:60px; height:60px; border-radius:16px;
+      background:rgba(255,77,106,0.1); border:1px solid rgba(255,77,106,0.3);
+      display:flex; align-items:center; justify-content:center;
+      font-size:26px; color:var(--red);
+      box-shadow:0 0 22px rgba(255,77,106,0.18);
+    }
+    .hero-title { font-family:var(--font-head); font-size:38px; font-weight:700; letter-spacing:1.5px; }
+    .hero-title span {
+      background:linear-gradient(135deg,var(--blue),var(--cyan));
+      -webkit-background-clip:text; -webkit-text-fill-color:transparent;
+    }
+    .hero-sub { color:var(--muted); font-size:14px; margin-top:4px; }
+    .hero-stats { display:flex; gap:20px; }
+    .stat-card {
+      background:rgba(17,31,48,0.8); border:1px solid var(--border);
+      border-radius:12px; padding:14px 22px; text-align:center; min-width:110px;
+    }
+    .stat-val {
+      font-family:var(--font-head); font-size:24px; font-weight:700;
+      background:linear-gradient(135deg,var(--blue),var(--cyan));
+      -webkit-background-clip:text; -webkit-text-fill-color:transparent;
+    }
+    .stat-lbl { font-size:11px; color:var(--muted); text-transform:uppercase; letter-spacing:1px; margin-top:2px; }
+
+    /* ── TOOLBAR ── */
+    .toolbar { background:var(--bg2); border-bottom:1px solid var(--border); padding:12px 0; }
+    .toolbar-inner {
+      max-width:1400px; margin:0 auto; padding:0 24px;
+      display:flex; align-items:center; gap:12px; flex-wrap:wrap;
+    }
+    .tb-label { font-family:var(--font-head); font-size:13px; color:var(--muted); letter-spacing:.5px; }
+    .sort-select {
+      padding:8px 14px; background:var(--card); border:1px solid var(--border);
+      border-radius:7px; color:var(--text); font-family:var(--font-body);
+      font-size:13px; cursor:pointer; outline:none; transition:border-color .2s;
+    }
+    .sort-select:focus { border-color:var(--blue); }
+    .sort-select option { background:var(--card); }
+    .tb-sep { width:1px; height:26px; background:var(--border); }
+    .tb-right { margin-left:auto; display:flex; align-items:center; gap:10px; }
+    .btn-clear {
+      padding:8px 16px; border-radius:7px; background:transparent;
+      border:1px solid rgba(255,77,106,0.3); color:var(--red);
+      font-family:var(--font-body); font-size:13px; cursor:pointer;
+      transition:all .2s; display:flex; align-items:center; gap:6px;
+    }
+    .btn-clear:hover { background:rgba(255,77,106,0.08); border-color:var(--red); }
+
+    /* ── PAGE LAYOUT ── */
+    .page-wrap {
+      max-width:1400px; margin:0 auto;
+      padding:32px 24px; display:flex; gap:28px; align-items:flex-start;
+    }
+
+    /* ─────────────────────────────────────────────
+       ITEMS SECTION  — panel with distinct bg
+    ───────────────────────────────────────────── */
+    .items-section {
+      flex:1; min-width:0;
+      background:linear-gradient(160deg,#0a1929 0%,#0c1e31 60%,#081421 100%);
+      border:1px solid rgba(0,180,255,0.16);
+      border-radius:18px;
+      overflow:hidden;
+      box-shadow:0 8px 40px rgba(0,0,0,0.35);
+    }
+
+    /* section header row */
+    .items-header {
+      display:flex; align-items:center; justify-content:space-between;
+      padding:18px 24px;
+      background:rgba(0,180,255,0.05);
+      border-bottom:1px solid rgba(0,180,255,0.14);
+    }
+    .items-title {
+      font-family:var(--font-head); font-size:20px; font-weight:700;
+      display:flex; align-items:center; gap:10px;
+    }
+    .items-title i { color:var(--red); }
+    .items-badge {
+      background:linear-gradient(135deg,var(--blue),var(--cyan));
+      color:#000; font-family:var(--font-head); font-weight:700;
+      font-size:13px; padding:3px 12px; border-radius:20px;
+    }
+    .items-meta { font-size:13px; color:var(--muted); }
+
+    /* list wrapper */
+    .wish-list {
+      padding:16px 16px 0;
+      display:flex; flex-direction:column; gap:14px;
+    }
+
+    /* ── PRODUCT ROW ── */
+    .wish-row {
+      display:flex; align-items:stretch;
+      background:var(--card);
+      border:1px solid rgba(0,180,255,0.12);
+      border-radius:14px; overflow:hidden;
+      transition:border-color .25s, box-shadow .25s, transform .25s;
+    }
+    .wish-row:hover {
+      border-color:rgba(0,180,255,0.38);
+      box-shadow:0 4px 28px rgba(0,180,255,0.1);
+      transform:translateY(-2px);
+    }
+
+    /* thumbnail */
+    .wr-img {
+      width:168px; min-width:168px; height:158px;
+      position:relative; overflow:hidden; flex-shrink:0;
+      background:linear-gradient(135deg,#0d1a2e,#111f30);
+    }
+    .wr-img img {
+      width:100%; height:100%; object-fit:cover;
+      transition:transform .42s ease;
+    }
+    .wish-row:hover .wr-img img { transform:scale(1.08); }
+    .wr-disc {
+      position:absolute; top:9px; left:9px;
+      background:var(--orange); color:#fff;
+      font-size:10px; font-weight:700; letter-spacing:.5px;
+      padding:2px 8px; border-radius:5px;
+    }
+    .wr-stock-in {
+      position:absolute; bottom:9px; left:9px;
+      background:rgba(0,230,118,0.15); border:1px solid rgba(0,230,118,0.3);
+      color:var(--green); font-size:10px; font-weight:600;
+      padding:2px 8px; border-radius:20px; letter-spacing:.4px;
+    }
+    .wr-stock-out {
+      position:absolute; bottom:9px; left:9px;
+      background:rgba(255,77,106,0.15); border:1px solid rgba(255,77,106,0.3);
+      color:var(--red); font-size:10px; font-weight:600;
+      padding:2px 8px; border-radius:20px; letter-spacing:.4px;
+    }
+
+    /* product details */
+    .wr-info {
+      flex:1; padding:16px 20px; display:flex;
+      flex-direction:column; justify-content:center; min-width:0;
+    }
+    .wr-brand { font-size:11px; color:var(--blue); text-transform:uppercase; letter-spacing:1.2px; margin-bottom:5px; }
+    .wr-name {
+      font-family:var(--font-head); font-size:18px; font-weight:700;
+      line-height:1.25; margin-bottom:7px; color:var(--text);
+    }
+    .wr-stars { font-size:12px; margin-bottom:10px; }
+    .wr-stars .fa-star { color:#f4c63d; }
+    .wr-stars .fa-star.dim { color:#253040; }
+    .wr-stars span { color:var(--muted); font-size:11px; margin-left:5px; }
+    .wr-price-row { display:flex; align-items:baseline; gap:10px; flex-wrap:wrap; margin-bottom:12px; }
+    .wr-price { font-family:var(--font-head); font-size:22px; font-weight:700; color:var(--blue); }
+    .wr-orig { font-size:13px; color:var(--muted); text-decoration:line-through; }
+    .wr-save {
+      font-size:11px; font-weight:700; color:var(--green);
+      background:rgba(0,230,118,0.1); border:1px solid rgba(0,230,118,0.25);
+      border-radius:4px; padding:2px 8px;
+    }
+    .wr-note textarea {
+      width:100%; max-width:360px; padding:7px 10px;
+      background:rgba(0,0,0,0.22); border:1px solid var(--border);
+      border-radius:7px; color:var(--text); font-family:var(--font-body);
+      font-size:12px; resize:none; outline:none; line-height:1.5;
+      transition:border-color .2s;
+    }
+    .wr-note textarea:focus { border-color:var(--blue); }
+    .wr-note textarea::placeholder { color:var(--muted); }
+
+    /* action column */
+    .wr-actions {
+      display:flex; flex-direction:column; justify-content:center;
+      gap:10px; padding:18px 18px;
+      min-width:162px; flex-shrink:0;
+      border-left:1px solid rgba(0,180,255,0.1);
+      background:rgba(0,0,0,0.18);
+    }
+    .btn-atc {
+      padding:10px 14px; border-radius:8px; border:none;
+      background:linear-gradient(135deg,var(--blue),var(--cyan));
+      color:#000; font-family:var(--font-head); font-size:13px; font-weight:700;
+      letter-spacing:.5px; cursor:pointer;
+      display:flex; align-items:center; justify-content:center; gap:6px;
+      transition:opacity .2s, transform .2s; white-space:nowrap;
+    }
+    .btn-atc:hover:not(:disabled) { opacity:.85; transform:translateY(-1px); }
+    .btn-atc:disabled { opacity:.38; cursor:not-allowed; }
+    .btn-remove {
+      padding:9px 14px; border-radius:8px; cursor:pointer;
+      background:rgba(255,77,106,0.06); border:1px solid rgba(255,77,106,0.28);
+      color:var(--red); font-family:var(--font-body); font-size:13px;
+      display:flex; align-items:center; justify-content:center; gap:7px;
+      transition:all .2s; white-space:nowrap;
+    }
+    .btn-remove:hover { background:rgba(255,77,106,0.14); border-color:var(--red); }
+
+    /* ── END-OF-LIST SUMMARY BAR ── */
+    .wish-summary-bar {
+      margin:16px;
+      background:linear-gradient(135deg,rgba(0,180,255,0.07),rgba(0,229,255,0.03));
+      border:1px solid rgba(0,180,255,0.22);
+      border-radius:13px; padding:20px 24px;
+      display:flex; align-items:center; gap:24px; flex-wrap:wrap;
+    }
+    .sum-group { display:flex; flex-direction:column; gap:3px; }
+    .sum-label { font-size:11px; color:var(--muted); text-transform:uppercase; letter-spacing:1px; }
+    .sum-val { font-family:var(--font-head); font-size:20px; font-weight:700; }
+    .sum-val.blue { color:var(--blue); }
+    .sum-val.green { color:var(--green); }
+    .sum-sep { width:1px; height:38px; background:var(--border); flex-shrink:0; }
+    .sum-actions { margin-left:auto; display:flex; gap:10px; align-items:center; flex-wrap:wrap; }
+    .btn-sum-primary {
+      padding:11px 24px; border-radius:9px; border:none;
+      background:linear-gradient(135deg,var(--blue),var(--cyan));
+      color:#000; font-family:var(--font-head); font-size:15px; font-weight:700;
+      letter-spacing:.5px; cursor:pointer;
+      display:flex; align-items:center; gap:8px; transition:opacity .2s;
+    }
+    .btn-sum-primary:hover { opacity:.87; }
+    .btn-sum-ghost {
+      padding:10px 20px; border-radius:9px;
+      background:transparent; border:1px solid var(--border);
+      color:var(--text); font-family:var(--font-head); font-size:14px;
+      font-weight:600; cursor:pointer;
+      display:flex; align-items:center; gap:8px; transition:all .2s;
+    }
+    .btn-sum-ghost:hover { border-color:var(--blue); color:var(--blue); }
+
+    /* ── EMPTY STATE ── */
+    .empty-state { text-align:center; padding:70px 40px; display:none; }
+    .empty-icon { font-size:60px; color:rgba(0,180,255,0.14); margin-bottom:18px; }
+    .empty-title { font-family:var(--font-head); font-size:24px; font-weight:700; margin-bottom:8px; }
+    .empty-sub { color:var(--muted); font-size:14px; margin-bottom:26px; }
+    .btn-explore {
+      display:inline-flex; align-items:center; gap:8px;
+      padding:12px 28px; border-radius:8px; border:none; text-decoration:none;
+      background:linear-gradient(135deg,var(--blue),var(--cyan));
+      color:#000; font-family:var(--font-head); font-size:15px;
+      font-weight:700; letter-spacing:.5px; cursor:pointer; transition:opacity .2s;
+    }
+    .btn-explore:hover { opacity:.88; }
+
+    /* ── SIDEBAR ── */
+    .sidebar { width:308px; flex-shrink:0; position:sticky; top:90px; display:flex; flex-direction:column; gap:16px; }
+    .sb-card { background:var(--card); border:1px solid var(--border); border-radius:16px; overflow:hidden; }
+    .sb-head {
+      padding:15px 20px; border-bottom:1px solid var(--border);
+      font-family:var(--font-head); font-size:16px; font-weight:700;
+      letter-spacing:.5px; display:flex; align-items:center; gap:9px;
+    }
+    .sb-head i { color:var(--blue); font-size:14px; }
+    .sb-body { padding:16px 20px; }
+    .pb-row { display:flex; justify-content:space-between; align-items:center; padding:7px 0; }
+    .pb-label { font-size:13px; color:var(--muted); }
+    .pb-val { font-family:var(--font-head); font-size:15px; font-weight:600; }
+    .pb-val.green { color:var(--green); }
+    .pb-divider { height:1px; background:var(--border); margin:6px 0; }
+    .pb-total { display:flex; justify-content:space-between; align-items:center; padding-top:8px; }
+    .pb-total-lbl { font-family:var(--font-head); font-size:17px; font-weight:700; }
+    .pb-total-val {
+      font-family:var(--font-head); font-size:24px; font-weight:700;
+      background:linear-gradient(135deg,var(--blue),var(--cyan));
+      -webkit-background-clip:text; -webkit-text-fill-color:transparent;
+    }
+    .sb-cta { padding:14px 20px; border-top:1px solid var(--border); display:flex; flex-direction:column; gap:10px; }
+    .btn-sb-primary {
+      width:100%; padding:12px; border-radius:8px; border:none;
+      background:linear-gradient(135deg,var(--blue),var(--cyan));
+      color:#000; font-family:var(--font-head); font-size:15px; font-weight:700;
+      display:flex; align-items:center; justify-content:center; gap:8px;
+      cursor:pointer; transition:opacity .2s;
+    }
+    .btn-sb-primary:hover { opacity:.87; }
+    .btn-sb-ghost {
+      width:100%; padding:11px; border-radius:8px;
+      background:transparent; border:1px solid var(--border);
+      color:var(--text); font-family:var(--font-head); font-size:14px; font-weight:600;
+      display:flex; align-items:center; justify-content:center; gap:8px;
+      cursor:pointer; transition:all .2s;
+    }
+    .btn-sb-ghost:hover { border-color:var(--blue); color:var(--blue); }
+    .share-btns { display:flex; gap:8px; }
+    .share-btn {
+      flex:1; padding:9px; border-radius:8px;
+      background:var(--bg3); border:1px solid var(--border);
+      color:var(--muted); font-family:var(--font-body); font-size:12px;
+      display:flex; align-items:center; justify-content:center; gap:6px;
+      cursor:pointer; transition:all .2s;
+    }
+    .share-btn:hover { border-color:var(--blue); color:var(--blue); }
+    .rv-item { display:flex; align-items:center; gap:12px; padding:10px 0; border-bottom:1px solid var(--border); }
+    .rv-item:last-child { border-bottom:none; }
+    .rv-img { width:48px; height:48px; border-radius:8px; background:var(--bg3); overflow:hidden; flex-shrink:0; display:flex; align-items:center; justify-content:center; font-size:20px; }
+    .rv-info { flex:1; min-width:0; }
+    .rv-name { font-family:var(--font-head); font-size:13px; font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    .rv-price { font-size:12px; color:var(--blue); font-weight:600; margin-top:2px; }
+    .rv-add {
+      width:28px; height:28px; border-radius:6px;
+      background:linear-gradient(135deg,var(--blue),var(--cyan));
+      border:none; color:#000; font-size:12px;
+      display:flex; align-items:center; justify-content:center;
+      cursor:pointer; transition:opacity .2s; flex-shrink:0;
+    }
+    .rv-add:hover { opacity:.8; }
+
+    /* ── TOAST ── */
+    .toast {
+      position:fixed; bottom:26px; right:26px; z-index:9999;
+      background:var(--card); border:1px solid var(--blue);
+      border-radius:10px; padding:13px 20px;
+      display:flex; align-items:center; gap:12px;
+      box-shadow:var(--glow); opacity:0; pointer-events:none;
+      transform:translateY(14px); transition:all .3s ease;
+      min-width:240px; max-width:320px;
+    }
+    .toast.show { opacity:1; pointer-events:all; transform:translateY(0); }
+    .toast-icon { font-size:17px; color:var(--blue); }
+    .toast-msg { font-size:13px; flex:1; }
+
+    /* ── FOOTER ── */
+    footer {
+      background:var(--bg2); border-top:1px solid var(--border);
+      padding:28px 24px; margin-top:48px;
+      text-align:center; color:var(--muted); font-size:13px;
+    }
+    footer a { color:var(--blue); text-decoration:none; }
+
+    @media (max-width:960px) {
+      .page-wrap { flex-direction:column; }
+      .sidebar { width:100%; position:static; }
+      .hero-stats { display:none; }
+      .wish-summary-bar { flex-direction:column; align-items:flex-start; }
+      .sum-actions { width:100%; }
+    }
+    @media (max-width:620px) {
+      .wr-img { width:110px; min-width:110px; }
+      .wr-actions { min-width:130px; padding:14px 12px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── HEADER ── -->
+<header>
+  <div class="header-top">
+    <a class="logo" href="index.html">
+      <div class="logo-hex">HX</div>
+      <span class="logo-text">HEXAMART</span>
+    </a>
+    <div class="searchbar">
+      <input type="text" placeholder="Search 50,000+ products…" />
+      <button><i class="fas fa-search"></i></button>
+    </div>
+    <div class="header-actions">
+      <a href="#" class="h-btn h-ghost"><i class="fas fa-user"></i> Account</a>
+      <button class="h-btn h-icon">
+        <i class="fas fa-heart" style="color:var(--red)"></i>
+        <span class="badge" id="wishBadge">4</span>
+      </button>
+      <button class="h-btn h-icon">
+        <i class="fas fa-shopping-cart"></i>
+        <span class="badge" id="cartBadge">2</span>
+      </button>
+      <a href="#" class="h-btn h-primary"><i class="fas fa-bolt"></i> Sign In</a>
+    </div>
+  </div>
+</header>
+
+<!-- ── NAVBAR ── -->
+<nav>
+  <div class="nav-inner">
+    <a href="index.html" class="nav-item"><i class="fas fa-home"></i> Home</a>
+    <a href="#" class="nav-item"><i class="fas fa-laptop"></i> Laptops</a>
+    <a href="#" class="nav-item"><i class="fas fa-mobile-alt"></i> Phones</a>
+    <a href="#" class="nav-item"><i class="fas fa-headphones"></i> Audio</a>
+    <a href="#" class="nav-item"><i class="fas fa-tv"></i> TVs</a>
+    <a href="#" class="nav-item"><i class="fas fa-camera"></i> Cameras</a>
+    <a href="#" class="nav-item"><i class="fas fa-home"></i> Smart Home</a>
+    <a href="#" class="nav-item"><i class="fas fa-gamepad"></i> Gaming</a>
+    <a href="wishlist.html" class="nav-item active"><i class="fas fa-heart"></i> Wishlist</a>
+  </div>
+</nav>
+
+<!-- ── PAGE HERO ── -->
+<div class="page-hero">
+  <div class="hero-inner">
+    <div class="hero-left">
+      <div class="hero-icon"><i class="fas fa-heart"></i></div>
+      <div>
+        <div class="hero-title">My <span>Wishlist</span></div>
+        <div class="hero-sub">Items you love, saved in one place</div>
+      </div>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-card">
+        <div class="stat-val" id="heroCount">4</div>
+        <div class="stat-lbl">Saved Items</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-val" id="heroSavings">₹8,494</div>
+        <div class="stat-lbl">You Save</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-val" id="heroTotal">₹2,31,974</div>
+        <div class="stat-lbl">Total Value</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── TOOLBAR ── -->
+<div class="toolbar">
+  <div class="toolbar-inner">
+    <span class="tb-label">SORT BY</span>
+    <select class="sort-select" onchange="sortWishlist(this.value)">
+      <option value="default">Date Added</option>
+      <option value="price-asc">Price: Low → High</option>
+      <option value="price-desc">Price: High → Low</option>
+      <option value="discount">Biggest Discount</option>
+      <option value="rating">Top Rated</option>
+    </select>
+    <div class="tb-sep"></div>
+    <span class="tb-label" id="tbCount">4 items saved</span>
+    <div class="tb-right">
+      <button class="btn-clear" onclick="clearAll()">
+        <i class="fas fa-trash-alt"></i> Clear All
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ── PAGE BODY ── -->
+<div class="page-wrap">
+
+  <!-- ─────────────── ITEMS SECTION ─────────────── -->
+  <div class="items-section" id="itemsSection">
+
+    <!-- header -->
+    <div class="items-header">
+      <div class="items-title">
+        <i class="fas fa-heart"></i>
+        Saved Products
+        <span class="items-badge" id="sectionBadge">4</span>
+      </div>
+      <span class="items-meta" id="sectionMeta">Showing all 4 items</span>
+    </div>
+
+    <!-- product rows — injected here -->
+    <div class="wish-list" id="wishList"></div>
+
+    <!-- empty state -->
+    <div class="empty-state" id="emptyState">
+      <div class="empty-icon"><i class="fas fa-heart-broken"></i></div>
+      <div class="empty-title">Your Wishlist is Empty</div>
+      <div class="empty-sub">Browse our collection and save things you love.</div>
+      <a href="index.html" class="btn-explore">
+        <i class="fas fa-shopping-bag"></i> Explore Products
+      </a>
+    </div>
+
+    <!-- ★ END-OF-LIST SUMMARY BAR ★ -->
+    <div class="wish-summary-bar" id="summaryBar">
+      <div class="sum-group">
+        <span class="sum-label">Total Items</span>
+        <span class="sum-val blue" id="sumCount">4</span>
+      </div>
+      <div class="sum-sep"></div>
+      <div class="sum-group">
+        <span class="sum-label">Total MRP</span>
+        <span class="sum-val" id="sumMrp" style="color:var(--text)">₹2,72,884</span>
+      </div>
+      <div class="sum-sep"></div>
+      <div class="sum-group">
+        <span class="sum-label">Discount</span>
+        <span class="sum-val green" id="sumSave">− ₹40,910</span>
+      </div>
+      <div class="sum-sep"></div>
+      <div class="sum-group">
+        <span class="sum-label">You Pay</span>
+        <span class="sum-val blue" id="sumTotal">₹2,31,974</span>
+      </div>
+      <div class="sum-actions">
+        <button class="btn-sum-ghost" onclick="window.location.href='index.html'">
+          <i class="fas fa-shopping-bag"></i> Continue Shopping
+        </button>
+        <button class="btn-sum-primary" onclick="addAllToCart()">
+          <i class="fas fa-cart-plus"></i> Add All to Cart
+        </button>
+      </div>
+    </div>
+
+  </div><!-- /items-section -->
+
+  <!-- ── SIDEBAR ── -->
+  <aside class="sidebar">
+
+    <div class="sb-card">
+      <div class="sb-head"><i class="fas fa-receipt"></i> Price Summary</div>
+      <div class="sb-body">
+        <div class="pb-row">
+          <span class="pb-label">MRP (<span id="sbCount">4</span> items)</span>
+          <span class="pb-val" id="sbMrp">₹2,72,884</span>
+        </div>
+        <div class="pb-row">
+          <span class="pb-label">Discount</span>
+          <span class="pb-val green" id="sbDiscount">− ₹40,910</span>
+        </div>
+        <div class="pb-row">
+          <span class="pb-label">Delivery</span>
+          <span class="pb-val green">FREE</span>
+        </div>
+        <div class="pb-divider"></div>
+        <div class="pb-total">
+          <span class="pb-total-lbl">You Pay</span>
+          <span class="pb-total-val" id="sbTotal">₹2,31,974</span>
+        </div>
+      </div>
+      <div class="sb-cta">
+        <button class="btn-sb-primary" onclick="addAllToCart()">
+          <i class="fas fa-cart-plus"></i> Add All to Cart
+        </button>
+        <button class="btn-sb-ghost" onclick="window.location.href='index.html'">
+          <i class="fas fa-shopping-bag"></i> Continue Shopping
+        </button>
+      </div>
+    </div>
+
+    <div class="sb-card">
+      <div class="sb-head"><i class="fas fa-share-alt"></i> Share Wishlist</div>
+      <div class="sb-body">
+        <p style="font-size:13px;color:var(--muted);margin-bottom:14px;">Share your list for gift ideas or group buying.</p>
+        <div class="share-btns">
+          <button class="share-btn" onclick="showToast('Link copied!','fa-copy')">
+            <i class="fas fa-link"></i> Copy Link
+          </button>
+          <button class="share-btn" onclick="showToast('Shared on WhatsApp!','fa-check-circle')">
+            <i class="fab fa-whatsapp" style="color:#25d366"></i> WhatsApp
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="sb-card">
+      <div class="sb-head"><i class="fas fa-clock"></i> Recently Viewed</div>
+      <div class="sb-body" style="padding:8px 16px;">
+        <div class="rv-item">
+          <div class="rv-img">🎧</div>
+          <div class="rv-info">
+            <div class="rv-name">Bose QuietComfort 45</div>
+            <div class="rv-price">₹24,900</div>
+          </div>
+          <button class="rv-add" onclick="showToast('Added to wishlist!','fa-heart')"><i class="fas fa-plus"></i></button>
+        </div>
+        <div class="rv-item">
+          <div class="rv-img">📱</div>
+          <div class="rv-info">
+            <div class="rv-name">iPhone 16 Pro Max</div>
+            <div class="rv-price">₹1,34,900</div>
+          </div>
+          <button class="rv-add" onclick="showToast('Added to wishlist!','fa-heart')"><i class="fas fa-plus"></i></button>
+        </div>
+        <div class="rv-item">
+          <div class="rv-img">🖥️</div>
+          <div class="rv-info">
+            <div class="rv-name">LG 27" 4K Monitor</div>
+            <div class="rv-price">₹31,990</div>
+          </div>
+          <button class="rv-add" onclick="showToast('Added to wishlist!','fa-heart')"><i class="fas fa-plus"></i></button>
+        </div>
+      </div>
+    </div>
+
+  </aside>
+</div>
+
+<!-- ── TOAST ── -->
+<div class="toast" id="toast">
+  <i class="fas fa-check-circle toast-icon" id="toastIcon"></i>
+  <span class="toast-msg" id="toastMsg">Done!</span>
+</div>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <p>© 2025 <a href="index.html">Hexamart</a> – Tech for Every Life &nbsp;·&nbsp;
+     <a href="#">Privacy Policy</a> &nbsp;·&nbsp; <a href="#">Terms of Use</a></p>
+</footer>
+
+<script>
+  /* ── DATA ── */
+  let items = [
+    { id:1, img:"https://images.unsplash.com/photo-1517336714731-489689fd1ca8?w=500&q=80",
+      name:"Apple MacBook Air M3",    brand:"Apple",    price:99990,  orig:114900, disc:"13%", stars:5, inStock:true,  comment:"" },
+    { id:2, img:"https://images.unsplash.com/photo-1546435770-a3e426bf472b?w=500&q=80",
+      name:"Sony WH-1000XM5",         brand:"Sony",     price:26990,  orig:34990,  disc:"23%", stars:5, inStock:true,  comment:"" },
+    { id:3, img:"https://images.unsplash.com/photo-1585771724684-38269d6639fd?w=500&q=80",
+      name:"Samsung Galaxy S25 Ultra", brand:"Samsung",  price:94999,  orig:109999, disc:"14%", stars:4, inStock:true,  comment:"" },
+    { id:4, img:"https://images.unsplash.com/photo-1591488320449-011701bb6704?w=500&q=80",
+      name:"Logitech MX Master 3S",    brand:"Logitech", price:9995,   orig:12995,  disc:"23%", stars:5, inStock:false, comment:"" },
+  ];
+
+  const fmt   = n => '₹' + n.toLocaleString('en-IN');
+  const stars = n => Array.from({length:5},(_,i)=>`<i class="fas fa-star${i<n?'':' dim'}"></i>`).join('');
+
+  /* ── RENDER ── */
+  function render() {
+    const list   = document.getElementById('wishList');
+    const empty  = document.getElementById('emptyState');
+    const sumBar = document.getElementById('summaryBar');
+    const n      = items.length;
+    const mrp    = items.reduce((s,i)=>s+i.orig,0);
+    const total  = items.reduce((s,i)=>s+i.price,0);
+    const save   = mrp - total;
+
+    /* update counters */
+    document.getElementById('wishBadge').textContent   = n;
+    document.getElementById('heroCount').textContent   = n;
+    document.getElementById('sectionBadge').textContent = n;
+    document.getElementById('tbCount').textContent     = `${n} item${n!==1?'s':''} saved`;
+    document.getElementById('sectionMeta').textContent = `Showing all ${n} item${n!==1?'s':''}`;
+    document.getElementById('sumCount').textContent    = n;
+    document.getElementById('sbCount').textContent     = n;
+
+    /* update totals */
+    document.getElementById('heroSavings').textContent = fmt(save);
+    document.getElementById('heroTotal').textContent   = fmt(total);
+    document.getElementById('sumMrp').textContent      = fmt(mrp);
+    document.getElementById('sumSave').textContent     = '− ' + fmt(save);
+    document.getElementById('sumTotal').textContent    = fmt(total);
+    document.getElementById('sbMrp').textContent       = fmt(mrp);
+    document.getElementById('sbDiscount').textContent  = '− ' + fmt(save);
+    document.getElementById('sbTotal').textContent     = fmt(total);
+
+    if (!n) {
+      list.innerHTML      = '';
+      empty.style.display = 'block';
+      sumBar.style.display = 'none';
+      return;
+    }
+    empty.style.display  = 'none';
+    sumBar.style.display = 'flex';
+
+    list.innerHTML = items.map(item => {
+      const savePct = Math.round((item.orig - item.price) / item.orig * 100);
+      return `
+      <div class="wish-row" id="row-${item.id}">
+
+        <div class="wr-img">
+          <img src="${item.img}" alt="${item.name}" loading="lazy" />
+          <span class="wr-disc">−${item.disc}</span>
+          <span class="${item.inStock ? 'wr-stock-in' : 'wr-stock-out'}">
+            ${item.inStock ? '● In Stock' : '● Out of Stock'}
+          </span>
+        </div>
+
+        <div class="wr-info">
+          <div class="wr-brand">${item.brand}</div>
+          <div class="wr-name">${item.name}</div>
+          <div class="wr-stars">${stars(item.stars)} <span>(${item.stars}.0)</span></div>
+          <div class="wr-price-row">
+            <span class="wr-price">${fmt(item.price)}</span>
+            <span class="wr-orig">${fmt(item.orig)}</span>
+            <span class="wr-save">Save ${savePct}%</span>
+          </div>
+          <div class="wr-note">
+            <textarea rows="2" placeholder="Add a personal note…"
+              onchange="items.find(i=>i.id===${item.id}).comment=this.value"
+            >${item.comment}</textarea>
+          </div>
+        </div>
+
+        <div class="wr-actions">
+          <button class="btn-atc"
+            onclick="addToCart(${item.id})"
+            ${!item.inStock ? 'disabled' : ''}>
+            <i class="fas fa-cart-plus"></i>
+            ${item.inStock ? 'Add to Cart' : 'Out of Stock'}
+          </button>
+          <button class="btn-remove" onclick="removeItem(${item.id})">
+            <i class="fas fa-trash-alt"></i> Remove
+          </button>
+        </div>
+
+      </div>`;
+    }).join('');
+  }
+
+  /* ── ACTIONS ── */
+  function removeItem(id) {
+    const row = document.getElementById('row-' + id);
+    if (!row) return;
+    row.style.transition = 'all .28s ease';
+    row.style.opacity    = '0';
+    row.style.transform  = 'translateX(-16px)';
+    setTimeout(() => {
+      items = items.filter(i => i.id !== id);
+      render();
+      showToast('Item removed from wishlist', 'fa-trash-alt');
+    }, 280);
+  }
+
+  function addToCart(id) {
+    const item = items.find(i => i.id === id);
+    if (!item || !item.inStock) return;
+    const b = document.getElementById('cartBadge');
+    if (b) b.textContent = parseInt(b.textContent || 0) + 1;
+    showToast(`${item.name} added to cart!`, 'fa-cart-plus');
+  }
+
+  function addAllToCart() {
+    const inStock = items.filter(i => i.inStock);
+    if (!inStock.length) { showToast('No in-stock items to add', 'fa-exclamation-circle'); return; }
+    const b = document.getElementById('cartBadge');
+    if (b) b.textContent = parseInt(b.textContent || 0) + inStock.length;
+    showToast(`${inStock.length} item${inStock.length > 1 ? 's' : ''} added to cart!`, 'fa-cart-plus');
+  }
+
+  function clearAll() {
+    if (!items.length) return;
+    if (confirm('Remove all items from your wishlist?')) {
+      items = [];
+      render();
+      showToast('Wishlist cleared', 'fa-trash-alt');
+    }
+  }
+
+  function sortWishlist(by) {
+    if (by === 'price-asc')  items.sort((a,b) => a.price - b.price);
+    if (by === 'price-desc') items.sort((a,b) => b.price - a.price);
+    if (by === 'discount')   items.sort((a,b) => (b.orig-b.price)-(a.orig-a.price));
+    if (by === 'rating')     items.sort((a,b) => b.stars-a.stars);
+    render();
+  }
+
+  /* ── TOAST ── */
+  let toastTimer;
+  function showToast(msg, icon) {
+    const t  = document.getElementById('toast');
+    document.getElementById('toastIcon').className = `fas ${icon} toast-icon`;
+    document.getElementById('toastMsg').textContent = msg;
+    t.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => t.classList.remove('show'), 2800);
+  }
+
+  render();
+</script>
+</body>
+</html>

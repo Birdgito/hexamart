@@ -1,0 +1,71 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>Forgot Password</title>
+
+<style>
+
+body{
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:linear-gradient(135deg,#1d2b64,#f8cdda);
+font-family:Poppins;
+}
+
+.box{
+background:white;
+padding:30px;
+width:320px;
+border-radius:10px;
+box-shadow:0 10px 30px rgba(0,0,0,0.2);
+text-align:center;
+}
+
+input{
+width:100%;
+padding:10px;
+margin:15px 0;
+border:1px solid #ccc;
+border-radius:5px;
+}
+
+button{
+width:100%;
+padding:10px;
+border:none;
+background:#ff7e5f;
+color:white;
+border-radius:5px;
+cursor:pointer;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="box">
+
+<h3>Enter Mobile Number</h3>
+
+<input type="text" placeholder="Enter Mobile Number">
+
+<button onclick="sendOtp()">Send OTP</button>
+
+</div>
+
+<script>
+
+function sendOtp(){
+window.location.href="otp.html";
+}
+
+</script>
+
+</body>
+</html>
+

@@ -1,0 +1,1993 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Hexamart – Cameras & Photography</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Outfit:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+    <style>
+      :root {
+        --bg: #080d14;
+        --bg2: #0d1520;
+        --bg3: #111c2e;
+        --panel: #0e1824;
+        --card: #111f30;
+        --border: rgba(0, 180, 255, 0.12);
+        --blue: #00b4ff;
+        --cyan: #00e5ff;
+        --orange: #ff6b2b;
+        --green: #00e676;
+        --text: #e8f4ff;
+        --muted: #7a96b2;
+        --font-head: "Rajdhani", sans-serif;
+        --font-body: "Outfit", sans-serif;
+        --glow: 0 0 24px rgba(0, 180, 255, 0.25);
+        --glow-sm: 0 0 12px rgba(0, 180, 255, 0.2);
+        --wrap: 1400px;
+      }
+      *,
+      *::before,
+      *::after {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        background: var(--bg);
+        color: var(--text);
+        font-family: var(--font-body);
+        overflow-x: hidden;
+      }
+      ::-webkit-scrollbar {
+        width: 6px;
+      }
+      ::-webkit-scrollbar-track {
+        background: var(--bg2);
+      }
+      ::-webkit-scrollbar-thumb {
+        background: var(--blue);
+        border-radius: 3px;
+      }
+      .container {
+        max-width: var(--wrap);
+        margin: 0 auto;
+        padding: 0 32px;
+      }
+      /* HERO */
+      .hero {
+        position: relative;
+        overflow: hidden;
+      }
+      .hero-slider {
+        display: flex;
+        width: 300%;
+        transition: transform 0.6s cubic-bezier(0.77, 0, 0.18, 1);
+      }
+      .hero-slide {
+        width: 33.333%;
+        min-height: 480px;
+        display: flex;
+        align-items: center;
+        padding: 60px 80px;
+        position: relative;
+        overflow: hidden;
+      }
+      .slide-1 {
+        background: linear-gradient(
+          135deg,
+          #030a1a 0%,
+          #071528 40%,
+          #0a1e3c 100%
+        );
+      }
+      .slide-2 {
+        background: linear-gradient(135deg, #000 0%, #020617 40%, #0a0f1f 100%);
+      }
+      .slide-3 {
+        background: linear-gradient(
+          135deg,
+          #0a1208 0%,
+          #0a2010 40%,
+          #061828 100%
+        );
+      }
+      .slide-product-img {
+        position: absolute;
+        right: 0;
+        top: 0;
+        width: 50%;
+        height: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+      }
+      .slide-product-img::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          to right,
+          var(--slide-fade, #030a1a) 0%,
+          transparent 40%
+        );
+        z-index: 1;
+      }
+      .slide-product-img img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        animation: floatProd 4s ease-in-out infinite;
+        position: relative;
+        z-index: 0;
+      }
+      @keyframes floatProd {
+        0%,
+        100% {
+          transform: translateY(0);
+        }
+        50% {
+          transform: translateY(-14px);
+        }
+      }
+      .slide-content {
+        position: relative;
+        z-index: 2;
+        max-width: 560px;
+      }
+      .slide-tag {
+        display: inline-block;
+        padding: 5px 14px;
+        background: rgba(0, 180, 255, 0.12);
+        border: 1px solid rgba(0, 180, 255, 0.3);
+        border-radius: 4px;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 2px;
+        color: var(--blue);
+        text-transform: uppercase;
+        margin-bottom: 18px;
+      }
+      .slide-content h1 {
+        font-family: var(--font-head);
+        font-size: 54px;
+        font-weight: 700;
+        line-height: 1.05;
+        margin-bottom: 14px;
+        letter-spacing: 1px;
+      }
+      .slide-content h1 span {
+        background: linear-gradient(135deg, var(--blue), var(--cyan));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+      .slide-content p {
+        color: var(--muted);
+        font-size: 16px;
+        margin-bottom: 28px;
+        line-height: 1.6;
+      }
+      .slide-cta {
+        display: flex;
+        gap: 14px;
+        align-items: center;
+      }
+      .btn-glow {
+        padding: 13px 30px;
+        border-radius: 8px;
+        font-weight: 700;
+        font-family: var(--font-head);
+        font-size: 15px;
+        letter-spacing: 1px;
+        cursor: pointer;
+        border: none;
+        transition: all 0.25s;
+        background: linear-gradient(135deg, var(--blue), var(--cyan));
+        color: #000;
+        box-shadow: 0 0 32px rgba(0, 180, 255, 0.35);
+      }
+      .btn-glow:hover {
+        box-shadow: 0 0 48px rgba(0, 180, 255, 0.55);
+        transform: translateY(-2px);
+      }
+      .btn-outline {
+        padding: 12px 28px;
+        border-radius: 8px;
+        font-weight: 600;
+        font-family: var(--font-head);
+        font-size: 15px;
+        letter-spacing: 1px;
+        cursor: pointer;
+        background: transparent;
+        border: 2px solid rgba(0, 180, 255, 0.35);
+        color: var(--blue);
+        transition: all 0.25s;
+      }
+      .btn-outline:hover {
+        border-color: var(--blue);
+        background: rgba(0, 180, 255, 0.08);
+      }
+      .hero-dots {
+        position: absolute;
+        bottom: 22px;
+        left: 50%;
+        transform: translateX(-50%);
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        z-index: 10;
+      }
+      .hero-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: var(--muted);
+        cursor: pointer;
+        transition: all 0.3s;
+      }
+      .hero-dot.active {
+        background: var(--blue);
+        width: 24px;
+        border-radius: 4px;
+        box-shadow: var(--glow-sm);
+      }
+      .hero-arrow {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        background: rgba(0, 0, 0, 0.5);
+        border: 1px solid var(--border);
+        color: var(--text);
+        width: 46px;
+        height: 46px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        z-index: 10;
+        font-size: 17px;
+        transition: all 0.2s;
+      }
+      .hero-arrow:hover {
+        background: var(--blue);
+        color: #000;
+        border-color: var(--blue);
+      }
+      .hero-arrow-left {
+        left: 24px;
+      }
+      .hero-arrow-right {
+        right: 24px;
+      }
+      /* BRAND */
+      .brand-section {
+        background: var(--bg2);
+        border-bottom: 1px solid var(--border);
+      }
+      .brand-row {
+        display: flex;
+        gap: 12px;
+        overflow-x: auto;
+        padding: 16px 32px;
+        max-width: var(--wrap);
+        margin: 0 auto;
+        scrollbar-width: none;
+      }
+      .brand-row::-webkit-scrollbar {
+        display: none;
+      }
+      .brand-chip {
+        flex-shrink: 0;
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 10px 22px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-family: var(--font-head);
+        font-size: 13px;
+        font-weight: 700;
+        letter-spacing: 0.8px;
+        color: var(--text);
+        cursor: pointer;
+        transition: all 0.2s;
+        white-space: nowrap;
+      }
+      .brand-chip:hover {
+        border-color: var(--blue);
+        color: var(--blue);
+        transform: translateY(-2px);
+      }
+      .brand-chip.active {
+        border-color: var(--blue);
+        color: var(--blue);
+        box-shadow: var(--glow-sm);
+      }
+      /* PROMO */
+      .promo-strip {
+        max-width: var(--wrap);
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+        padding: 24px 32px;
+      }
+      .promo-banner {
+        border-radius: 14px;
+        overflow: hidden;
+        border: 1px solid var(--border);
+        position: relative;
+        height: 140px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 32px;
+        cursor: pointer;
+        transition:
+          box-shadow 0.25s,
+          transform 0.2s;
+      }
+      .promo-banner:hover {
+        box-shadow: var(--glow);
+        transform: translateY(-2px);
+      }
+      .pb-left {
+        background: linear-gradient(120deg, #030d20, #071830);
+      }
+      .pb-right {
+        background: linear-gradient(120deg, #1a0500, #2d0d00);
+      }
+      .promo-text .tag {
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        margin-bottom: 5px;
+      }
+      .promo-text h3 {
+        font-family: var(--font-head);
+        font-size: 22px;
+        font-weight: 700;
+        letter-spacing: 1px;
+        line-height: 1.1;
+        margin-bottom: 5px;
+      }
+      .promo-text p {
+        color: var(--muted);
+        font-size: 12px;
+      }
+      .promo-img {
+        width: 120px;
+        height: 120px;
+        flex-shrink: 0;
+      }
+      .promo-img img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+      }
+      /* SECTION */
+      section {
+        padding: 48px 0;
+      }
+      .sec-head {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        margin-bottom: 28px;
+      }
+      .sec-title {
+        font-family: var(--font-head);
+        font-size: 30px;
+        font-weight: 700;
+        letter-spacing: 1px;
+      }
+      .sec-title span {
+        background: linear-gradient(135deg, var(--blue), var(--cyan));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+      .sec-line {
+        width: 48px;
+        height: 3px;
+        margin-top: 8px;
+        background: linear-gradient(90deg, var(--blue), transparent);
+        border-radius: 2px;
+      }
+      .view-all {
+        font-family: var(--font-head);
+        font-size: 13px;
+        font-weight: 600;
+        letter-spacing: 1px;
+        color: var(--blue);
+        text-decoration: none;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        transition: gap 0.2s;
+      }
+      .view-all:hover {
+        gap: 10px;
+      }
+      /* HSCROLL */
+      .hscroll-wrap {
+        position: relative;
+      }
+      .hscroll {
+        display: flex;
+        gap: 16px;
+        overflow-x: auto;
+        padding-bottom: 8px;
+        scrollbar-width: none;
+      }
+      .hscroll::-webkit-scrollbar {
+        display: none;
+      }
+      .scroll-btn {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 38px;
+        height: 38px;
+        border-radius: 50%;
+        background: rgba(8, 13, 20, 0.9);
+        border: 1px solid var(--border);
+        color: var(--text);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        z-index: 5;
+        font-size: 14px;
+        transition: all 0.2s;
+      }
+      .scroll-btn:hover {
+        background: var(--blue);
+        color: #000;
+        border-color: var(--blue);
+      }
+      .scroll-btn-left {
+        left: -18px;
+      }
+      .scroll-btn-right {
+        right: -18px;
+      }
+      /* CARD */
+      .prod-card {
+        flex-shrink: 0;
+        width: 220px;
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        overflow: hidden;
+        transition: all 0.28s;
+        display: flex;
+        flex-direction: column;
+      }
+      .prod-card:hover {
+        border-color: var(--blue);
+        transform: translateY(-5px);
+        box-shadow: var(--glow);
+      }
+      .prod-img-wrap {
+        position: relative;
+        background: linear-gradient(135deg, #0d1a2e, #111f30);
+        height: 190px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+      }
+      .prod-img-wrap img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.4s ease;
+      }
+      .prod-card:hover .prod-img-wrap img {
+        transform: scale(1.07);
+      }
+      .deal-badge {
+        position: absolute;
+        top: 12px;
+        left: 12px;
+        background: var(--orange);
+        color: #fff;
+        border-radius: 6px;
+        padding: 3px 9px;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.5px;
+      }
+      .new-badge {
+        position: absolute;
+        top: 12px;
+        left: 12px;
+        background: var(--green);
+        color: #000;
+        border-radius: 6px;
+        padding: 3px 9px;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.5px;
+      }
+      .wish-btn {
+        position: absolute;
+        top: 10px;
+        right: 10px;
+        background: rgba(0, 0, 0, 0.5);
+        border: 1px solid var(--border);
+        border-radius: 50%;
+        width: 32px;
+        height: 32px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        color: var(--muted);
+        font-size: 13px;
+        transition: all 0.2s;
+      }
+      .wish-btn:hover,
+      .wish-btn.active {
+        color: #ff4d6a;
+        border-color: #ff4d6a;
+      }
+      .prod-info {
+        padding: 14px;
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+      }
+      .prod-stars {
+        display: flex;
+        gap: 2px;
+      }
+      .prod-stars i {
+        font-size: 11px;
+      }
+      .prod-name {
+        font-family: var(--font-head);
+        font-size: 14px;
+        font-weight: 600;
+        line-height: 1.3;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+      }
+      .prod-price-row {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .prod-price {
+        font-weight: 700;
+        font-size: 15px;
+        color: var(--blue);
+      }
+      .prod-orig {
+        font-size: 11px;
+        color: var(--muted);
+        text-decoration: line-through;
+      }
+      .btn-cart {
+        margin-top: auto;
+        width: 100%;
+        padding: 9px 0;
+        background: linear-gradient(135deg, var(--blue), var(--cyan));
+        border: none;
+        border-radius: 7px;
+        font-family: var(--font-head);
+        font-size: 12px;
+        font-weight: 700;
+        color: #000;
+        cursor: pointer;
+        letter-spacing: 0.5px;
+        transition: opacity 0.2s;
+      }
+      .btn-cart:hover {
+        opacity: 0.85;
+      }
+      /* GRID */
+      .product-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 16px;
+      }
+      .product-grid .prod-card {
+        width: 100%;
+      }
+      /* PRICE BAND */
+      .price-band-sec {
+        padding: 48px 0;
+      }
+      .price-band-sec.pb-blue {
+        background: linear-gradient(
+          180deg,
+          rgba(0, 180, 255, 0.04) 0%,
+          transparent 100%
+        );
+      }
+      .price-band-sec.pb-green {
+        background: linear-gradient(
+          180deg,
+          rgba(0, 230, 118, 0.03) 0%,
+          transparent 100%
+        );
+      }
+      .price-band-sec.pb-pink {
+        background: linear-gradient(
+          180deg,
+          rgba(255, 107, 43, 0.03) 0%,
+          transparent 100%
+        );
+      }
+      /* LAUNCH */
+      .launch-wrap {
+        max-width: var(--wrap);
+        margin: 0 auto;
+        padding: 0 32px 40px;
+      }
+      .launch-card {
+        border-radius: 16px;
+        overflow: hidden;
+        border: 1px solid var(--border);
+      }
+      .launch-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 14px 32px;
+        background: linear-gradient(135deg, #030a1a, #0a1e3c);
+        border-bottom: 1px solid var(--border);
+      }
+      .launch-brand {
+        font-family: var(--font-head);
+        font-size: 26px;
+        font-weight: 700;
+        letter-spacing: 2px;
+        background: linear-gradient(135deg, var(--blue), var(--cyan));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+      .launch-label {
+        font-family: var(--font-head);
+        font-size: 13px;
+        font-weight: 700;
+        letter-spacing: 3px;
+        color: var(--muted);
+        text-transform: uppercase;
+      }
+      .launch-body {
+        background: linear-gradient(
+          120deg,
+          #f5e6cc 0%,
+          #e8d4b0 60%,
+          #f0dfc0 100%
+        );
+        display: flex;
+        align-items: stretch;
+        min-height: 220px;
+      }
+      .launch-info {
+        flex: 1;
+        padding: 36px 40px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+      }
+      .launch-info h3 {
+        font-family: var(--font-head);
+        font-size: 28px;
+        font-weight: 700;
+        color: #1a0a00;
+        margin-bottom: 8px;
+      }
+      .launch-info p {
+        font-size: 14px;
+        color: #5a3a20;
+        margin-bottom: 22px;
+      }
+      .launch-price-btn {
+        display: inline-block;
+        padding: 12px 28px;
+        background: var(--orange);
+        color: #fff;
+        border-radius: 8px;
+        font-family: var(--font-head);
+        font-size: 18px;
+        font-weight: 700;
+        letter-spacing: 0.5px;
+        border: none;
+        cursor: pointer;
+        transition: opacity 0.2s;
+        width: fit-content;
+      }
+      .launch-price-btn:hover {
+        opacity: 0.88;
+      }
+      .launch-disclaimer {
+        font-size: 11px;
+        color: #8a6a50;
+        margin-top: 8px;
+      }
+      .launch-img {
+        width: 320px;
+        flex-shrink: 0;
+        display: flex;
+        align-items: flex-end;
+        justify-content: center;
+        overflow: hidden;
+      }
+      .launch-img img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        object-position: bottom;
+      }
+      /* FADE */
+      .fade-up {
+        opacity: 0;
+        transform: translateY(24px);
+        transition:
+          opacity 0.55s ease,
+          transform 0.55s ease;
+      }
+      .fade-up.visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+      /* FOOTER */
+      footer {
+        background: var(--bg2);
+        border-top: 1px solid var(--border);
+        padding: 48px 0 28px;
+      }
+      .footer-grid {
+        max-width: var(--wrap);
+        margin: 0 auto;
+        padding: 0 32px;
+        display: grid;
+        grid-template-columns: 2fr 1fr 1fr 1fr;
+        gap: 40px;
+      }
+      .footer-brand p {
+        color: var(--muted);
+        font-size: 13px;
+        line-height: 1.7;
+        margin-top: 12px;
+        max-width: 300px;
+      }
+      .footer-col h4 {
+        font-family: var(--font-head);
+        font-size: 14px;
+        font-weight: 700;
+        letter-spacing: 1px;
+        color: var(--text);
+        margin-bottom: 16px;
+        text-transform: uppercase;
+      }
+      .footer-col a {
+        display: block;
+        color: var(--muted);
+        text-decoration: none;
+        font-size: 13px;
+        margin-bottom: 9px;
+        transition: color 0.2s;
+      }
+      .footer-col a:hover {
+        color: var(--blue);
+      }
+      .footer-bottom {
+        max-width: var(--wrap);
+        margin: 32px auto 0;
+        padding: 20px 32px 0;
+        border-top: 1px solid var(--border);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .footer-bottom p {
+        color: var(--muted);
+        font-size: 12px;
+      }
+      .social-links {
+        display: flex;
+        gap: 10px;
+      }
+      .social-btn {
+        width: 34px;
+        height: 34px;
+        border-radius: 8px;
+        background: var(--panel);
+        border: 1px solid var(--border);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--muted);
+        font-size: 14px;
+        cursor: pointer;
+        transition: all 0.2s;
+      }
+      .social-btn:hover {
+        border-color: var(--blue);
+        color: var(--blue);
+      }
+      .logo {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        text-decoration: none;
+        flex-shrink: 0;
+      }
+      .logo-hex {
+        width: 42px;
+        height: 42px;
+        background: linear-gradient(135deg, var(--blue), var(--cyan));
+        clip-path: polygon(
+          50% 0%,
+          100% 25%,
+          100% 75%,
+          50% 100%,
+          0% 75%,
+          0% 25%
+        );
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: var(--font-head);
+        font-weight: 700;
+        font-size: 14px;
+        color: #000;
+        box-shadow: var(--glow);
+      }
+      .logo-text {
+        font-family: var(--font-head);
+        font-size: 26px;
+        font-weight: 700;
+        background: linear-gradient(135deg, var(--blue), var(--cyan));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        letter-spacing: 2px;
+      }
+
+      /* ─── HEADER ─── */
+      header {
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+        background: rgba(8, 13, 20, 0.92);
+        backdrop-filter: blur(18px);
+        border-bottom: 1px solid var(--border);
+      }
+      .header-top {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        max-width: 1400px;
+        margin: 0 auto;
+        padding: 14px 24px;
+      }
+      .logo {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        text-decoration: none;
+        flex-shrink: 0;
+      }
+      .logo-hex {
+        width: 42px;
+        height: 42px;
+        background: linear-gradient(135deg, var(--blue), var(--cyan));
+        clip-path: polygon(
+          50% 0%,
+          100% 25%,
+          100% 75%,
+          50% 100%,
+          0% 75%,
+          0% 25%
+        );
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: var(--font-head);
+        font-weight: 700;
+        font-size: 14px;
+        color: #000;
+        box-shadow: var(--glow);
+      }
+      .logo-text {
+        font-family: var(--font-head);
+        font-size: 26px;
+        font-weight: 700;
+        background: linear-gradient(135deg, var(--blue), var(--cyan));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        letter-spacing: 2px;
+      }
+      .searchbar {
+        flex: 1;
+        max-width: 560px;
+        display: flex;
+        align-items: center;
+        background: var(--bg3);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        overflow: hidden;
+        transition:
+          border-color 0.25s,
+          box-shadow 0.25s;
+      }
+      .searchbar:focus-within {
+        border-color: var(--blue);
+        box-shadow: var(--glow-sm);
+      }
+      .searchbar input {
+        flex: 1;
+        padding: 11px 16px;
+        background: none;
+        border: none;
+        outline: none;
+        color: var(--text);
+        font-family: var(--font-body);
+        font-size: 14px;
+      }
+      .searchbar input::placeholder {
+        color: var(--muted);
+      }
+      .searchbar button {
+        padding: 11px 18px;
+        background: var(--blue);
+        border: none;
+        cursor: pointer;
+        color: #000;
+        font-size: 15px;
+        transition: background 0.2s;
+      }
+      .searchbar button:hover {
+        background: var(--cyan);
+      }
+
+      .header-actions {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin-left: auto;
+      }
+      .h-btn {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        padding: 9px 16px;
+        border-radius: 7px;
+        font-family: var(--font-body);
+        font-size: 13px;
+        font-weight: 500;
+        cursor: pointer;
+        border: none;
+        transition: all 0.2s;
+        text-decoration: none;
+      }
+      .h-btn-ghost {
+        background: transparent;
+        color: var(--text);
+        border: 1px solid var(--border);
+      }
+      .h-btn-ghost:hover {
+        border-color: var(--blue);
+        color: var(--blue);
+      }
+      .h-btn-primary {
+        background: linear-gradient(135deg, var(--blue), var(--cyan));
+        color: #000;
+        font-weight: 600;
+      }
+      .h-btn-primary:hover {
+        opacity: 0.88;
+      }
+      .h-btn-icon {
+        position: relative;
+        background: var(--panel);
+        border: 1px solid var(--border);
+        color: var(--text);
+        padding: 9px 13px;
+        border-radius: 7px;
+      }
+      .h-btn-icon:hover {
+        border-color: var(--blue);
+        color: var(--blue);
+      }
+      .badge {
+        position: absolute;
+        top: -6px;
+        right: -6px;
+        background: var(--orange);
+        color: #fff;
+        border-radius: 50%;
+        width: 18px;
+        height: 18px;
+        font-size: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 700;
+      }
+
+      /* ─── NAVBAR ─── */
+      nav {
+        background: var(--bg2);
+        border-bottom: 1px solid var(--border);
+      }
+      .nav-inner {
+        max-width: 1400px;
+        margin: 0 auto;
+        display: flex;
+        align-items: center;
+        gap: 2px;
+        padding: 0 24px;
+        overflow-x: auto;
+      }
+      .nav-inner::-webkit-scrollbar {
+        height: 0;
+      }
+      .nav-item {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        padding: 13px 18px;
+        color: var(--muted);
+        text-decoration: none;
+        font-family: var(--font-head);
+        font-size: 14px;
+        font-weight: 600;
+        letter-spacing: 0.8px;
+        white-space: nowrap;
+        border-bottom: 2px solid transparent;
+        transition: all 0.2s;
+      }
+      .nav-item:hover {
+        color: var(--blue);
+        border-bottom-color: var(--blue);
+      }
+      .nav-item i {
+        font-size: 13px;
+      }
+
+
+      footer {
+        background: var(--bg2);
+        border-top: 1px solid var(--border);
+      }
+      .footer-top {
+        max-width: 1400px;
+        margin: 0 auto;
+        padding: 56px 24px 40px;
+        display: grid;
+        grid-template-columns: 2fr 1fr 1fr 1fr 1fr;
+        gap: 40px;
+      }
+      @media (max-width: 1000px) {
+        .footer-top {
+          grid-template-columns: 1fr 1fr;
+        }
+      }
+      @media (max-width: 600px) {
+        .footer-top {
+          grid-template-columns: 1fr;
+        }
+      }
+      .footer-brand-col {
+      }
+      .footer-logo-wrap {
+        margin-bottom: 16px;
+      }
+      .footer-desc {
+        color: var(--muted);
+        font-size: 14px;
+        line-height: 1.7;
+        margin-bottom: 20px;
+      }
+      .footer-col-title {
+        font-family: var(--font-head);
+        font-size: 14px;
+        font-weight: 700;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        color: var(--blue);
+        margin-bottom: 18px;
+      }
+      .footer-links {
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+      .footer-links a {
+        color: var(--muted);
+        text-decoration: none;
+        font-size: 14px;
+        transition: color 0.2s;
+        display: flex;
+        align-items: center;
+        gap: 7px;
+      }
+      .footer-links a:hover {
+        color: var(--blue);
+      }
+      .footer-links a i {
+        font-size: 10px;
+      }
+      .social-row {
+        display: flex;
+        gap: 10px;
+        margin-top: 4px;
+      }
+      .social-btn {
+        width: 38px;
+        height: 38px;
+        border-radius: 8px;
+        border: 1px solid var(--border);
+        background: var(--card);
+        color: var(--muted);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 15px;
+        cursor: pointer;
+        transition: all 0.2s;
+        text-decoration: none;
+      }
+      .social-btn:hover {
+        border-color: var(--blue);
+        color: var(--blue);
+        background: rgba(0, 180, 255, 0.08);
+      }
+      .footer-bottom {
+        border-top: 1px solid var(--border);
+        padding: 18px 24px;
+        max-width: 1400px;
+        margin: 0 auto;
+        display: flex;
+        /* align-items: center; */
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+      .copyright {
+        color: var(--muted);
+        font-size: 13px;
+      }
+      .copyright span {
+        color: var(--blue);
+      }
+      .payment-icons {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+      }
+      .pay-icon {
+        padding: 5px 12px;
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 5px;
+        font-size: 11px;
+        font-weight: 700;
+        color: var(--muted);
+        font-family: var(--font-head);
+        letter-spacing: 0.5px;
+      }
+
+    </style>
+  </head>
+  <body>
+    <!-- ═══════════════════════════ HEADER ═══════════════════════════ -->
+    <header>
+      <div class="header-top">
+        <a href="#" class="logo">
+          <!-- <div class="logo-hex">HX</div> -->
+          <!-- <div class="logo-hex">-->
+          <div>
+            <img
+              src="assets/logo_hexamart/hexamartlogo.png"
+              style="height: 42px; width: 50px"
+            />
+          </div>
+          <!-- </div>  -->
+          <span class="logo-text">HEXAMART</span>
+        </a>
+        <div class="searchbar">
+          <input
+            type="text"
+            placeholder="Search for mobiles, laptops, cameras..."
+          />
+          <button><i class="fas fa-search"></i></button>
+        </div>
+        <div class="header-actions">
+          <a href="login.html" class="h-btn h-btn-ghost"
+            ><i class="fas fa-sign-in-alt"></i>Login</a
+          >
+          <a href="signup.html" class="h-btn h-btn-primary"
+            ><i class="fas fa-user-plus"></i> Sign Up</a
+          >
+          <button class="h-btn h-btn-icon" style="cursor: pointer">
+            <i class="fas fa-heart"></i>
+            <span class="badge">3</span>
+          </button>
+          <button class="h-btn h-btn-icon" style="cursor: pointer">
+            <i class="fas fa-shopping-cart"></i>
+            <span class="badge">5</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- ═══════════════════════════ NAVBAR ═══════════════════════════ -->
+    <nav>
+      <div class="nav-inner">
+        <a href="index.html" class="nav-item"
+          ><i class="fas fa-home"></i> Home </a
+        >
+        <a href="mobile.html" class="nav-item"
+          ><i class="fas fa-mobile-alt"></i> Mobiles</a
+        >
+        <a href="laptops.html" class="nav-item"><i class="fas fa-laptop"></i> Laptops</a>
+        <a href="desktops.html" class="nav-item"><i class="fas fa-desktop"></i> Desktops</a>
+        <a
+          href="#"
+          class="nav-item"
+          style="color: #b400ff; border-bottom-color: transparent"
+          ><i class="fas fa-camera"></i> Camera</a
+        >
+        <a href="gamingzone.html" class="nav-item"
+          ><i class="fas fa-gamepad"></i> Gaming Zone</a
+        >
+        <a href="appliances.html" class="nav-item"
+          ><i class="fas fa-blender"></i> Appliances</a
+        >
+        <a href="iot.html" class="nav-item"><i class="fas fa-wifi"></i> IoT</a>
+
+        <a href="accessories.html" class="nav-item"><i class="fas fa-plug"></i> Accessories</a>
+      </div>
+    </nav>
+
+    <div class="hero">
+      <div class="hero-slider" id="heroSlider">
+        <div class="hero-slide slide-1" style="--slide-fade: #030a1a">
+          <div class="slide-content">
+            <div class="slide-tag">✦ New Launch</div>
+            <h1>Sony <span>Alpha A7R V</span></h1>
+            <p>
+              61MP full-frame mirrorless masterpiece.<br />AI autofocus, 8-stop
+              stabilisation.
+            </p>
+            <div class="slide-cta">
+              <button class="btn-glow">Shop Now</button>
+              <button class="btn-outline">View Specs</button>
+            </div>
+          </div>
+          <div class="slide-product-img">
+            <img
+              src="https://images.unsplash.com/photo-1502920917128-1aa500764cbd?w=800&q=80"
+              alt="Sony Alpha A7R V"
+            />
+          </div>
+        </div>
+        <div class="hero-slide slide-2" style="--slide-fade: #000">
+          <div class="slide-content">
+            <div class="slide-tag">✦ Creator's Choice</div>
+            <h1>Canon <span>EOS R6 II</span></h1>
+            <p>
+              30fps burst, 40MP, 6K video.<br />The perfect hybrid for stills &
+              video.
+            </p>
+            <div class="slide-cta">
+              <button class="btn-glow">Explore Now</button>
+              <button class="btn-outline">Compare</button>
+            </div>
+          </div>
+          <div class="slide-product-img">
+            <img
+              src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?w=800&q=80"
+              alt="Canon EOS R6 II"
+            />
+          </div>
+        </div>
+        <div class="hero-slide slide-3" style="--slide-fade: #0a1208">
+          <div class="slide-content">
+            <div class="slide-tag">✦ Adventure Ready</div>
+            <h1>GoPro <span>Hero 13</span></h1>
+            <p>
+              5.3K video, HyperSmooth 6.0 stabilisation.<br />Waterproof to 10m.
+              From ₹32,500.
+            </p>
+            <div class="slide-cta">
+              <button class="btn-glow">Grab Now</button>
+              <button class="btn-outline">Learn More</button>
+            </div>
+          </div>
+          <div class="slide-product-img">
+            <img
+              src="https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?w=800&q=80"
+              alt="GoPro Hero 13"
+            />
+          </div>
+        </div>
+      </div>
+      <button class="hero-arrow hero-arrow-left" onclick="slideHero(-1)">
+        <i class="fas fa-chevron-left"></i>
+      </button>
+      <button class="hero-arrow hero-arrow-right" onclick="slideHero(1)">
+        <i class="fas fa-chevron-right"></i>
+      </button>
+      <div class="hero-dots">
+        <div class="hero-dot active" onclick="goHero(0)"></div>
+        <div class="hero-dot" onclick="goHero(1)"></div>
+        <div class="hero-dot" onclick="goHero(2)"></div>
+      </div>
+    </div>
+    <div class="brand-section">
+      <div class="brand-row">
+        <div class="brand-chip active">
+          <i class="fas fa-th-large" style="color: var(--blue)"></i> All Brands
+        </div>
+        <div class="brand-chip active">
+          <i
+            class="fab fa-circle"
+            style="font-size: 10px; color: var(--muted)"
+          ></i>
+          Sony
+        </div>
+        <div class="brand-chip">
+          <i
+            class="fab fa-circle"
+            style="font-size: 10px; color: var(--muted)"
+          ></i>
+          Canon
+        </div>
+        <div class="brand-chip">
+          <i
+            class="fab fa-circle"
+            style="font-size: 10px; color: var(--muted)"
+          ></i>
+          Nikon
+        </div>
+        <div class="brand-chip">
+          <i
+            class="fab fa-circle"
+            style="font-size: 10px; color: var(--muted)"
+          ></i>
+          Fujifilm
+        </div>
+        <div class="brand-chip">
+          <i
+            class="fab fa-circle"
+            style="font-size: 10px; color: var(--muted)"
+          ></i>
+          Panasonic
+        </div>
+        <div class="brand-chip">
+          <i
+            class="fab fa-circle"
+            style="font-size: 10px; color: var(--muted)"
+          ></i>
+          GoPro
+        </div>
+        <div class="brand-chip">
+          <i
+            class="fab fa-circle"
+            style="font-size: 10px; color: var(--muted)"
+          ></i>
+          DJI
+        </div>
+        <div class="brand-chip">
+          <i
+            class="fab fa-circle"
+            style="font-size: 10px; color: var(--muted)"
+          ></i>
+          Sigma
+        </div>
+        <div class="brand-chip">
+          <i
+            class="fab fa-circle"
+            style="font-size: 10px; color: var(--muted)"
+          ></i>
+          Olympus
+        </div>
+      </div>
+    </div>
+    <div class="promo-strip fade-up">
+      <div class="promo-banner pb-left">
+        <div class="promo-text">
+          <div class="tag" style="color: var(--cyan)">✦ Sony Sale</div>
+          <h3>
+            Alpha Series<br /><span style="color: var(--cyan)"
+              >Up to ₹25,000 OFF</span
+            >
+          </h3>
+          <p>Free 64GB card + bag with every purchase</p>
+        </div>
+        <div class="promo-img">
+          <img
+            src="https://images.unsplash.com/photo-1502920917128-1aa500764cbd?w=300&q=80"
+            alt="Sony Alpha"
+          />
+        </div>
+      </div>
+      <div class="promo-banner pb-right">
+        <div class="promo-text">
+          <div class="tag" style="color: var(--orange)">★ Canon Fest</div>
+          <h3>
+            EOS R Series<br /><span style="color: var(--orange)"
+              >Starts ₹69,999</span
+            >
+          </h3>
+          <p>Extra ₹10,000 off on kit lens bundle</p>
+        </div>
+        <div class="promo-img">
+          <img
+            src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?w=300&q=80"
+            alt="Canon EOS"
+          />
+        </div>
+      </div>
+    </div>
+    <section class="price-band-sec fade-up">
+      <div class="container">
+        <div class="sec-head">
+          <div>
+            <div class="sec-title">Premium <span>Mirrorless</span> Cameras</div>
+            <div class="sec-line"></div>
+          </div>
+          <a href="#" class="view-all"
+            >View All <i class="fas fa-arrow-right"></i
+          ></a>
+        </div>
+        <div class="hscroll-wrap">
+          <button
+            class="scroll-btn scroll-btn-left"
+            onclick="scrollRow('premRow', -1)"
+          >
+            <i class="fas fa-chevron-left"></i>
+          </button>
+          <div class="hscroll" id="premRow"></div>
+          <button
+            class="scroll-btn scroll-btn-right"
+            onclick="scrollRow('premRow', 1)"
+          >
+            <i class="fas fa-chevron-right"></i>
+          </button>
+        </div>
+      </div>
+    </section>
+    <div class="launch-wrap fade-up">
+      <div class="launch-card">
+        <div class="launch-header">
+          <span class="launch-brand">DJI</span>
+          <span class="launch-label">🔥 Launch of the Day</span>
+        </div>
+        <div class="launch-body">
+          <div class="launch-info">
+            <h3>DJI Osmo Pocket 3 | Creator Combo</h3>
+            <p>
+              1-inch CMOS, 4K/120fps, 3-axis gimbal stabilisation — content
+              creation reimagined
+            </p>
+            <button class="launch-price-btn">Starting ₹44,990*</button>
+            <div class="launch-disclaimer">
+              *T&amp;C apply | Including bank offer
+            </div>
+          </div>
+          <div class="launch-img">
+            <img
+              src="https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?w=400&q=80"
+              alt="DJI"
+            />
+          </div>
+        </div>
+      </div>
+    </div>
+    <section class="fade-up">
+      <div class="container">
+        <div class="sec-head">
+          <div>
+            <div class="sec-title">Top <span>DSLR</span> Deals</div>
+            <div class="sec-line"></div>
+          </div>
+          <a href="#" class="view-all"
+            >View All <i class="fas fa-arrow-right"></i
+          ></a>
+        </div>
+        <div class="product-grid" id="topGrid"></div>
+      </div>
+    </section>
+    <section class="price-band-sec pb-blue fade-up">
+      <div class="container">
+        <div class="sec-head">
+          <div>
+            <div class="sec-title" style="-webkit-text-fill-color: var(--blue)">
+              Cameras Under <span>₹79,999</span>
+            </div>
+            <div
+              class="sec-line"
+              style="
+                background: linear-gradient(90deg, var(--blue), transparent);
+              "
+            ></div>
+          </div>
+          <a href="#" class="view-all" style="color: var(--blue)"
+            >View All <i class="fas fa-arrow-right"></i
+          ></a>
+        </div>
+        <div class="hscroll-wrap">
+          <button
+            class="scroll-btn scroll-btn-left"
+            onclick="scrollRow('midRow', -1)"
+          >
+            <i class="fas fa-chevron-left"></i>
+          </button>
+          <div class="hscroll" id="midRow"></div>
+          <button
+            class="scroll-btn scroll-btn-right"
+            onclick="scrollRow('midRow', 1)"
+          >
+            <i class="fas fa-chevron-right"></i>
+          </button>
+        </div>
+      </div>
+    </section>
+    <section class="price-band-sec pb-pink fade-up">
+      <div class="container">
+        <div class="sec-head">
+          <div>
+            <div
+              class="sec-title"
+              style="-webkit-text-fill-color: var(--orange)"
+            >
+              Action & Compact Under <span>₹29,999</span>
+            </div>
+            <div
+              class="sec-line"
+              style="
+                background: linear-gradient(90deg, var(--orange), transparent);
+              "
+            ></div>
+          </div>
+          <a href="#" class="view-all" style="color: var(--orange)"
+            >View All <i class="fas fa-arrow-right"></i
+          ></a>
+        </div>
+        <div class="hscroll-wrap">
+          <button
+            class="scroll-btn scroll-btn-left"
+            onclick="scrollRow('budgetRow', -1)"
+          >
+            <i class="fas fa-chevron-left"></i>
+          </button>
+          <div class="hscroll" id="budgetRow"></div>
+          <button
+            class="scroll-btn scroll-btn-right"
+            onclick="scrollRow('budgetRow', 1)"
+          >
+            <i class="fas fa-chevron-right"></i>
+          </button>
+        </div>
+      </div>
+    </section>
+    <footer>
+      <div class="footer-top">
+        <div class="footer-brand-col">
+          <div class="footer-logo-wrap">
+            <a href="#" class="logo">
+              <!-- <div class="logo-hex">HX</div> -->
+              <div>
+                <img
+                  src="assets/logo_hexamart/hexamartlogo.png"
+                  style="height: 42px; width: 50px"
+                />
+              </div>
+              <span class="logo-text">HEXAMART</span>
+            </a>
+          </div>
+          <p class="footer-desc">
+            Your one-stop destination for the latest tech, gadgets, and smart
+            home solutions.<br />Quality products, unbeatable prices, delivered
+            fast.
+          </p>
+          <div class="social-row">
+            <a href="#" class="social-btn"><i class="fab fa-instagram"></i></a>
+            <a href="#" class="social-btn"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" class="social-btn"><i class="fab fa-youtube"></i></a>
+            <a href="#" class="social-btn"><i class="fab fa-twitter"></i></a>
+          </div>
+        </div>
+
+        <div>
+          <div class="footer-col-title">Our Company</div>
+          <ul class="footer-links">
+            <li>
+              <a href="#"><i class="fas fa-chevron-right"></i> About Us</a>
+            </li>
+            <li>
+              <a href="#"><i class="fas fa-chevron-right"></i> Careers</a>
+            </li>
+            <li>
+              <a href="#"
+                ><i class="fas fa-chevron-right"></i> Terms & Conditions</a
+              >
+            </li>
+            <li>
+              <a href="#"
+                ><i class="fas fa-chevron-right"></i> Privacy Policy</a
+              >
+            </li>
+            <li>
+              <a href="#"><i class="fas fa-chevron-right"></i> Return Policy</a>
+            </li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="footer-col-title">Services</div>
+          <ul class="footer-links">
+            <li>
+              <a href="#"><i class="fas fa-chevron-right"></i> Easy Returns</a>
+            </li>
+            <li>
+              <a href="#"
+                ><i class="fas fa-chevron-right"></i> Customer Support</a
+              >
+            </li>
+            <li>
+              <a href="#"
+                ><i class="fas fa-chevron-right"></i> Track Your Order</a
+              >
+            </li>
+            <li>
+              <a href="#"><i class="fas fa-chevron-right"></i> FAQ</a>
+            </li>
+          </ul>
+        </div>
+
+        <!-- <div>
+          <div class="footer-col-title">Follow Us</div>
+          <ul class="footer-links">
+            <li>
+              <a href="#"><i class="fab fa-instagram"></i> Instagram</a>
+            </li>
+            <li>
+              <a href="#"><i class="fab fa-facebook-f"></i> Facebook</a>
+            </li>
+            <li>
+              <a href="#"><i class="fab fa-youtube"></i> YouTube</a>
+            </li>
+          </ul>
+        </div> -->
+
+        <div>
+          <div class="footer-col-title">Contact</div>
+          <ul class="footer-links">
+            <li>
+              <a href="#"
+                ><i class="fas fa-map-marker-alt"></i> Chitrakooot , Satna
+                (M.P)</a
+              >
+            </li>
+            <li>
+              <a href="#"><i class="fas fa-phone"></i> +91 62612 47181 </a>
+            </li>
+            <li>
+              <a href="#">&nbsp;&nbsp;&nbsp;&nbsp; +91 73794 06567 </a>
+            </li>
+            <li>
+              <a href="#"
+                ><i class="fas fa-envelope"></i> support@hexamart.in</a
+              >
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p class="copyright">
+          Copyright © <span>Hexamart</span>. All Rights Reserved.
+        </p>
+      </div>
+    </footer>
+
+    <script>
+      const stars = (n) =>
+        Array.from(
+          { length: 5 },
+          (_, i) =>
+            `<i class="fas fa-star" style="${i < n ? "color:#f4c63d" : "color:#2a3a4a"}"></i>`,
+        ).join("");
+      const premRowData = [
+        {
+          img: "https://images.unsplash.com/photo-1502920917128-1aa500764cbd?w=400&q=80",
+          name: "Sony Alpha A7R V (Body)",
+          price: "₹3,49,990",
+          orig: "₹3,79,990",
+          disc: "-8%",
+          stars: 5,
+          badge: "deal",
+        },
+        {
+          img: "https://images.unsplash.com/photo-1516035069371-29a1b244cc32?w=400&q=80",
+          name: "Canon EOS R6 Mark II",
+          price: "₹2,49,990",
+          orig: "₹2,79,990",
+          disc: "-11%",
+          stars: 5,
+          badge: "deal",
+        },
+        {
+          img: "https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?w=400&q=80",
+          name: "Nikon Z8 Body",
+          price: "₹3,39,995",
+          orig: "₹3,69,995",
+          disc: "-8%",
+          stars: 5,
+          badge: "new",
+        },
+        {
+          img: "https://images.unsplash.com/photo-1606986628253-5f45c34cbb12?w=400&q=80",
+          name: "Fujifilm X-T5 Body",
+          price: "₹1,69,999",
+          orig: "₹1,89,999",
+          disc: "-11%",
+          stars: 5,
+          badge: "deal",
+        },
+        {
+          img: "https://images.unsplash.com/photo-1502920917128-1aa500764cbd?w=400&q=80",
+          name: "Sony ZV-E1 Vlog Camera",
+          price: "₹1,44,990",
+          orig: "₹1,59,990",
+          disc: "-9%",
+          stars: 4,
+          badge: "deal",
+        },
+        {
+          img: "https://images.unsplash.com/photo-1516035069371-29a1b244cc32?w=400&q=80",
+          name: "Panasonic Lumix S5 II",
+          price: "₹1,89,990",
+          orig: "₹2,09,990",
+          disc: "-10%",
+          stars: 4,
+          badge: "new",
+        },
+      ];
+      const topGridData = [
+        {
+          img: "https://images.unsplash.com/photo-1516035069371-29a1b244cc32?w=400&q=80",
+          name: "Canon EOS 90D 18-135 Kit",
+          price: "₹1,29,990",
+          orig: "₹1,49,990",
+          disc: "-13%",
+          stars: 5,
+        },
+        {
+          img: "https://images.unsplash.com/photo-1502920917128-1aa500764cbd?w=400&q=80",
+          name: "Nikon D7500 18-140 Kit",
+          price: "₹1,09,995",
+          orig: "₹1,24,995",
+          disc: "-12%",
+          stars: 4,
+        },
+        {
+          img: "https://images.unsplash.com/photo-1606986628253-5f45c34cbb12?w=400&q=80",
+          name: "Canon EOS 1500D 18-55 Kit",
+          price: "₹44,990",
+          orig: "₹52,990",
+          disc: "-15%",
+          stars: 4,
+        },
+        {
+          img: "https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?w=400&q=80",
+          name: "Nikon D3500 + AF-P Kit",
+          price: "₹39,995",
+          orig: "₹46,995",
+          disc: "-15%",
+          stars: 4,
+        },
+      ];
+      const midRowData = [
+        {
+          img: "https://images.unsplash.com/photo-1606986628253-5f45c34cbb12?w=400&q=80",
+          name: "Fujifilm X-S20 Body",
+          price: "₹74,999",
+          orig: "₹84,999",
+          disc: "-12%",
+          stars: 4,
+          badge: "deal",
+        },
+        {
+          img: "https://images.unsplash.com/photo-1502920917128-1aa500764cbd?w=400&q=80",
+          name: "Sony ZV-E10 II Vlog Kit",
+          price: "₹69,990",
+          orig: "₹79,990",
+          disc: "-13%",
+          stars: 4,
+          badge: "new",
+        },
+        {
+          img: "https://images.unsplash.com/photo-1516035069371-29a1b244cc32?w=400&q=80",
+          name: "Canon EOS M50 Mark II",
+          price: "₹64,990",
+          orig: "₹74,990",
+          disc: "-13%",
+          stars: 4,
+          badge: "deal",
+        },
+        {
+          img: "https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?w=400&q=80",
+          name: "Olympus OM-5 Body",
+          price: "₹79,990",
+          orig: "₹89,990",
+          disc: "-11%",
+          stars: 4,
+          badge: "deal",
+        },
+        {
+          img: "https://images.unsplash.com/photo-1606986628253-5f45c34cbb12?w=400&q=80",
+          name: "Nikon Z30 Vlog Kit",
+          price: "₹71,995",
+          orig: "₹81,995",
+          disc: "-12%",
+          stars: 4,
+          badge: "deal",
+        },
+      ];
+      const budgetRowData = [
+        {
+          img: "https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?w=400&q=80",
+          name: "GoPro Hero 12 Black",
+          price: "₹28,500",
+          orig: "₹35,000",
+          disc: "-19%",
+          stars: 4,
+          badge: "deal",
+        },
+        {
+          img: "https://images.unsplash.com/photo-1606986628253-5f45c34cbb12?w=400&q=80",
+          name: "DJI Action 4 Standard",
+          price: "₹26,990",
+          orig: "₹32,990",
+          disc: "-18%",
+          stars: 4,
+          badge: "deal",
+        },
+        {
+          img: "https://images.unsplash.com/photo-1502920917128-1aa500764cbd?w=400&q=80",
+          name: "Sony Cyber-shot ZV-1F",
+          price: "₹29,990",
+          orig: "₹36,990",
+          disc: "-19%",
+          stars: 4,
+          badge: "new",
+        },
+        {
+          img: "https://images.unsplash.com/photo-1516035069371-29a1b244cc32?w=400&q=80",
+          name: "Canon PowerShot V10",
+          price: "₹24,990",
+          orig: "₹29,990",
+          disc: "-17%",
+          stars: 3,
+          badge: "deal",
+        },
+        {
+          img: "https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?w=400&q=80",
+          name: "Insta360 X4 Action Cam",
+          price: "₹29,999",
+          orig: "₹35,999",
+          disc: "-17%",
+          stars: 4,
+          badge: "deal",
+        },
+      ];
+
+      function buildCard(p) {
+        return `<div class="prod-card">
+      <div class="prod-img-wrap">
+        <img src="${p.img}" alt="${p.name}" loading="lazy"/>
+        <span class="${p.badge === "new" ? "new-badge" : "deal-badge"}">${p.badge === "new" ? "NEW" : p.disc}</span>
+        <button class="wish-btn" onclick="this.classList.toggle('active')"><i class="fas fa-heart"></i></button>
+      </div>
+      <div class="prod-info">
+        <div class="prod-stars">${stars(p.stars)}</div>
+        <div class="prod-name">${p.name}</div>
+        <div class="prod-price-row">
+          <span class="prod-price">${p.price}</span>
+          <span class="prod-orig">${p.orig}</span>
+        </div>
+        <button class="btn-cart"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+      </div>
+    </div>`;
+      }
+      function buildGridCard(p) {
+        return `<div class="prod-card" style="width:100%">
+      <div class="prod-img-wrap">
+        <img src="${p.img}" alt="${p.name}" loading="lazy"/>
+        <span class="deal-badge">${p.disc}</span>
+        <button class="wish-btn" onclick="this.classList.toggle('active')"><i class="fas fa-heart"></i></button>
+      </div>
+      <div class="prod-info">
+        <div class="prod-stars">${stars(p.stars)}</div>
+        <div class="prod-name">${p.name}</div>
+        <div class="prod-price-row">
+          <span class="prod-price">${p.price}</span>
+          <span class="prod-orig">${p.orig}</span>
+        </div>
+        <button class="btn-cart"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+      </div>
+    </div>`;
+      }
+      document.getElementById("premRow").innerHTML = premRowData
+        .map(buildCard)
+        .join("");
+      document.getElementById("topGrid").innerHTML = topGridData
+        .map(buildGridCard)
+        .join("");
+      document.getElementById("midRow").innerHTML = midRowData
+        .map(buildCard)
+        .join("");
+      document.getElementById("budgetRow").innerHTML = budgetRowData
+        .map(buildCard)
+        .join("");
+
+      let heroIdx = 0;
+      function updateHero() {
+        document.getElementById("heroSlider").style.transform =
+          `translateX(-${heroIdx * 33.333}%)`;
+        document
+          .querySelectorAll(".hero-dot")
+          .forEach((d, i) => d.classList.toggle("active", i === heroIdx));
+      }
+      function slideHero(dir) {
+        heroIdx = (heroIdx + dir + 3) % 3;
+        updateHero();
+      }
+      function goHero(i) {
+        heroIdx = i;
+        updateHero();
+      }
+      setInterval(() => slideHero(1), 5000);
+      function scrollRow(id, dir) {
+        document
+          .getElementById(id)
+          .scrollBy({ left: dir * 500, behavior: "smooth" });
+      }
+      document.querySelectorAll(".brand-chip").forEach((c) => {
+        c.addEventListener("click", () => {
+          document
+            .querySelectorAll(".brand-chip")
+            .forEach((x) => x.classList.remove("active"));
+          c.classList.add("active");
+        });
+      });
+      const obs = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((e) => {
+            if (e.isIntersecting) e.target.classList.add("visible");
+          });
+        },
+        { threshold: 0.08 },
+      );
+      document.querySelectorAll(".fade-up").forEach((el) => obs.observe(el));
+    </script>
+  </body>
+</html>
